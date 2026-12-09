@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco-Memorice · ¡Aprende a Reciclar Jugando!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Escenario decorativo de naturaleza -->
+  <div class="scene-bg" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="hills">
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+    </div>
+  </div>
+
+  <!-- Canvas de confeti para celebraciones -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <button id="btn-home" class="icon-pill hidden" aria-label="Volver al inicio" title="Volver al inicio">
+        <span class="pill-icon">🏠</span>
+        <span class="pill-label">Inicio</span>
+      </button>
+
+      <div class="brand-badge">
+        <span class="brand-leaf" aria-hidden="true">🌱</span>
+        <span class="brand-title">Eco-Memorice</span>
+      </div>
+
+      <div class="top-controls">
+        <button id="btn-sound" class="icon-pill active" aria-label="Activar o desactivar sonidos" aria-pressed="true" title="Sonidos">
+          <span class="pill-icon">🔊</span>
+        </button>
+        <button id="btn-voice" class="icon-pill active" aria-label="Activar o desactivar voz guía" aria-pressed="true" title="Voz guía">
+          <span class="pill-icon">🗣️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PANTALLA DE INICIO -->
+    <main id="screen-start" class="screen screen-start active">
+      <section class="hero-card">
+        <div class="mascot-hero" id="hero-mascot" aria-hidden="true"></div>
+        <h1 class="hero-title">¡Juguemos a Reciclar!</h1>
+        <p class="hero-subtitle">Encuentra las parejas y ayuda a <strong>Hoji</strong> a cuidar el planeta 🌍</p>
+
+        <!-- Selector de Modo -->
+        <div class="selector-group">
+          <h2 class="selector-label">1. Elige cómo jugar</h2>
+          <div class="mode-grid" role="radiogroup" aria-label="Modo de juego">
+            <button class="choice-card selected" data-mode="classic" role="radio" aria-checked="true">
+              <span class="choice-emoji" aria-hidden="true">🃏🃏</span>
+              <span class="choice-title">Parejas Iguales</span>
+              <span class="choice-desc">Encuentra dos dibujos igualitos</span>
+            </button>
+            <button class="choice-card" data-mode="recycle" role="radio" aria-checked="false">
+              <span class="choice-emoji" aria-hidden="true">🧴➡️🗑️</span>
+              <span class="choice-title">¡Al Contenedor!</span>
+              <span class="choice-desc">Une cada residuo con su basurero</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector de Nivel -->
+        <div class="selector-group">
+          <h2 class="selector-label">2. ¿Cuántas cartas quieres?</h2>
+          <div class="level-grid" role="radiogroup" aria-label="Nivel de dificultad">
+            <button class="level-pill selected" data-level="easy" role="radio" aria-checked="true">
+              <span class="level-icon">🌱</span>
+              <span class="level-name">Fácil</span>
+              <span class="level-count">6 cartas</span>
+            </button>
+            <button class="level-pill" data-level="normal" role="radio" aria-checked="false">
+              <span class="level-icon">🌿</span>
+              <span class="level-name">Normal</span>
+              <span class="level-count">8 cartas</span>
+            </button>
+            <button class="level-pill" data-level="super" role="radio" aria-checked="false">
+              <span class="level-icon">🌳</span>
+              <span class="level-name">Súper Eco</span>
+              <span class="level-count">12 cartas</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-play" class="btn-primary btn-giant">
+          <span>¡A Jugar!</span>
+          <span class="btn-sparkle" aria-hidden="true">✨</span>
+        </button>
+
+        <!-- Barra de insignias ganadas -->
+        <div class="badges-strip" id="badges-strip" aria-label="Insignias coleccionadas">
+          <span class="badges-title">Tus Eco-Insignias:</span>
+          <div class="badges-list" id="badges-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PANTALLA DE JUEGO -->
+    <main id="screen-game" class="screen screen-game">
+      <!-- Mascota + Burbuja de mensaje + Estadísticas -->
+      <section class="game-hud">
+        <div class="mascot-dock">
+          <div class="mascot-mini" id="game-mascot" aria-hidden="true"></div>
+          <div class="speech-bubble" id="mascot-message" role="status" aria-live="polite">
+            ¡Toca una carta para empezar!
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-chip stat-pairs" title="Parejas encontradas">
+            <span class="stat-icon">⭐</span>
+            <span id="stat-pairs">0 / 3</span>
+          </div>
+          <div class="stat-chip stat-moves" title="Intentos">
+            <span class="stat-icon">👆</span>
+            <span id="stat-moves">0</span>
+          </div>
+          <button id="btn-hint" class="action-chip chip-hint" title="Ver una pista">
+            <span>💡</span>
+            <span>Pista</span>
+          </button>
+          <button id="btn-restart" class="action-chip chip-restart" title="Reiniciar partida">
+            <span>🔄</span>
+            <span>Otra vez</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tablero de cartas -->
+      <section class="board-wrapper">
+        <div id="game-board" class="game-board" role="grid" aria-label="Tablero de memorice"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL DE VICTORIA -->
+  <div id="win-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="win-mascot" id="win-mascot" aria-hidden="true"></div>
+      <div class="win-stars" id="win-stars" aria-label="Estrellas ganadas">⭐⭐⭐</div>
+      <h2 id="win-title" class="win-title">¡Lo lograste, Eco-Héroe!</h2>
+      <p id="win-subtitle" class="win-subtitle">¡Ayudaste a reciclar todo muy bien!</p>
+
+      <div class="win-badge-box" id="win-badge-box">
+        <span class="win-badge-icon" id="win-badge-icon">🏅</span>
+        <div class="win-badge-text">
+          <span class="win-badge-label">¡Nueva Eco-Insignia!</span>
+          <strong id="win-badge-name">Amigo del Planeta</strong>
+        </div>
+      </div>
+
+      <div class="win-actions">
+        <button id="btn-play-again" class="btn-primary">
+          <span>🔄 Jugar de nuevo</span>
+        </button>
+        <button id="btn-next-level" class="btn-secondary">
+          <span>🚀 Siguiente nivel</span>
+        </button>
+        <button id="btn-win-home" class="btn-ghost">
+          <span>🏠 Menú principal</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
