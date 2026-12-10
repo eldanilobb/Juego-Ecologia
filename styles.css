@@ -177,12 +177,17 @@ body {
 .app-shell {
   position: relative;
   z-index: 2;
-  max-width: 960px;
-  margin: 0 auto;
   padding: 14px 16px 26px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.top-bar,
+.screen-game {
+  width: 100%;
+  max-width: 928px;
+  margin-inline: auto;
 }
 
 .top-bar {
@@ -297,6 +302,40 @@ body {
 .screen-start {
   align-items: center;
   justify-content: center;
+}
+
+.start-footer {
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.screen-start.active + .start-footer {
+  display: flex;
+}
+
+.start-credits {
+  max-width: 27ch;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ucn-crest {
+  flex: none;
+  width: clamp(52px, 7vw, 76px);
+  height: auto;
+}
+
+@media (min-width: 1100px) {
+  .start-footer {
+    position: fixed;
+    inset: auto 16px 26px;
+    padding-top: 0;
+  }
 }
 
 .hero-card {
