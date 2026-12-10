@@ -61,6 +61,8 @@
     winBadgeName: document.getElementById("win-badge-name"),
     btnPlayAgain: document.getElementById("btn-play-again"),
     btnNextLevel: document.getElementById("btn-next-level"),
+    nextLevelIcon: document.getElementById("next-level-icon"),
+    nextLevelLabel: document.getElementById("next-level-label"),
     btnWinHome: document.getElementById("btn-win-home"),
     confettiCanvas: document.getElementById("confetti-canvas"),
     modeButtons: Array.from(document.querySelectorAll(".choice-card[data-mode]")),
@@ -252,7 +254,9 @@
       btn.innerHTML = `
         <div class="card-inner">
           <div class="card-face card-back">
-            <div class="card-back-emblem" aria-hidden="true">♻️</div>
+            <div class="card-back-emblem" aria-hidden="true">
+              <svg class="button-icon"><use href="#reicon-recycle"></use></svg>
+            </div>
           </div>
           <div class="card-face card-front">
             <span class="card-role-tag">${card.roleTag}</span>
@@ -427,10 +431,12 @@
     const nextLvl = LEVELS[state.level].next;
     if (nextLvl) {
       els.btnNextLevel.classList.remove("hidden");
-      els.btnNextLevel.querySelector("span").textContent = `🚀 Nivel ${LEVELS[nextLvl].label}`;
+      els.nextLevelIcon.setAttribute("href", "#reicon-rocket");
+      els.nextLevelLabel.textContent = `Nivel ${LEVELS[nextLvl].label}`;
     } else if (state.mode === "classic") {
       els.btnNextLevel.classList.remove("hidden");
-      els.btnNextLevel.querySelector("span").textContent = "♻️ Probar ¡Al Contenedor!";
+      els.nextLevelIcon.setAttribute("href", "#reicon-recycle");
+      els.nextLevelLabel.textContent = "Probar ¡Al Contenedor!";
     } else {
       els.btnNextLevel.classList.add("hidden");
     }
@@ -571,7 +577,7 @@
       els.btnSound.classList.toggle("active", next);
       els.btnSound.classList.toggle("muted", !next);
       els.btnSound.setAttribute("aria-pressed", String(next));
-      els.btnSound.querySelector(".pill-icon").textContent = next ? "🔊" : "🔇";
+      els.btnSound.querySelector("use").setAttribute("href", next ? "#reicon-volume-high" : "#reicon-volume-slash");
     });
 
     els.btnVoice.addEventListener("click", () => {

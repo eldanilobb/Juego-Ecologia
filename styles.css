@@ -259,6 +259,13 @@ body {
   border-color: #cbd5e1;
 }
 
+.button-icon {
+  display: block;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+
 .hidden {
   display: none !important;
 }
@@ -379,9 +386,9 @@ body {
   box-shadow: 0 5px 0 #86efac;
 }
 
-.choice-emoji {
-  font-size: 1.85rem;
-  line-height: 1.1;
+.choice-card .button-icon {
+  font-size: 1.75rem;
+  color: var(--green-dark);
 }
 
 .choice-title {
@@ -426,8 +433,9 @@ body {
   box-shadow: 0 5px 0 #fcd34d;
 }
 
-.level-icon {
-  font-size: 1.55rem;
+.level-pill .button-icon {
+  font-size: 1.4rem;
+  color: var(--green-dark);
 }
 
 .level-name {
@@ -805,6 +813,7 @@ body {
   display: grid;
   place-items: center;
   font-size: clamp(2rem, 4.5vw, 2.8rem);
+  color: #ffffff;
   box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.25);
 }
 
